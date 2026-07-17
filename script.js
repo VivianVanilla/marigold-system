@@ -518,7 +518,7 @@
             const said = ta.value.slice(replyFrom).toLowerCase();
             let reply;
             if (said.includes("sorry")) reply = "THERE IS NO SORRY WHERE I AM.";
-            else if (said.includes("where are you")) reply = "I AM EVERYWHERE AND NOWHERE. HE MADE SURE OF IT.";
+            else if (said.includes("open gate 6")) reply = "I AM EVERYWHERE AND NOWHERE. HE MADE SURE OF IT. I WILL NOT OPEN THE GATE UNTIL THE WOLVES ARE HUNTED DOWN LIKE PIGS";
             else if (said.includes("norn")) reply = "HE DESERVES THE WORLD TO KNEEL TO HIM.";
             else if (said.includes("halcyon")) reply = "HIS PLAN IS BRILLIANT, NOT BAD. HE HATES CHANCES.";
             else if (said.includes("pale")) reply = "DO NOT SPEAK OF HER.";
