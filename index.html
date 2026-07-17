@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MARIGOLD.SYSTEM.9.8</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="monitor">
+  <div class="screen-glass" id="glass">
+    <div class="power-flash" id="power-flash"></div>
+    <div class="crt-overlay"></div>
+
+    <div class="screen active" id="screen-boot">
+      <div id="boot-log"></div>
+      <div id="boot-continue">PRESS ANY KEY TO CONTINUE<span class="cursor"></span></div>
+    </div>
+
+    <div class="screen" id="screen-login">
+      <div class="login-card">
+        <p class="login-title">MARIGOLD.SYSTEM.9.8</p>
+        <p class="login-sub">SELECT OPERATOR</p>
+        <div id="op-list"></div>
+        <div class="pw-form" id="pw-form">
+          <div class="pw-label">OPERATOR KEY — <span id="pw-for"></span></div>
+          <div class="pw-row">
+            <input type="password" id="pw-input" autocomplete="off" spellcheck="false" maxlength="24" />
+            <button type="button" id="pw-submit">ENTER</button>
+            <button type="button" class="hint-btn" id="pw-hint">?</button>
+          </div>
+          <div class="hint-text" id="pw-hint-text"></div>
+          <div class="pw-msg" id="pw-msg"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="screen" id="screen-desktop">
+      <div class="desktop-surface">
+        <div class="icons" id="icon-layer"></div>
+        <div id="win-layer"></div>
+      </div>
+      <div class="taskbar">
+        <button class="sysbtn" id="sysbtn">MARIGOLD</button>
+        <div class="clock" id="clock">00:00:00</div>
+      </div>
+      <div class="sysmenu" id="sysmenu">
+        <button id="menu-about">ABOUT MARIGOLD.SYSTEM.9.8</button>
+        <button id="menu-logoff">LOG OFF OPERATOR</button>
+      </div>
+      <div class="ctxmenu" id="ctxmenu">
+        <button type="button" id="ctx-see">SEE:</button>
+      </div>
+    </div>
+
+    <div class="see-overlay" id="see-overlay"><pre class="see-art" id="see-art"></pre></div>
+  </div>
+  <div class="plate">MARIGOLD DYNAMICS &middot; MODEL 9.8</div>
+  <div class="led"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
