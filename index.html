@@ -8,6 +8,8 @@
 </head>
 <body>
 
+<div class="error-banner" id="error-banner">LOOKS LIKE YOU MADE THE WRONG CHOICE. TRY AGAIN.</div>
+
 <div class="monitor">
   <div class="screen-glass" id="glass">
     <div class="power-flash" id="power-flash"></div>
@@ -51,13 +53,29 @@
       </div>
       <div class="ctxmenu" id="ctxmenu">
         <button type="button" id="ctx-see">SEE:</button>
+        <button type="button" id="ctx-lost" style="display:none;">???</button>
       </div>
     </div>
 
     <div class="see-overlay" id="see-overlay"><pre class="see-art" id="see-art"></pre></div>
+
+    <div class="lost-overlay" id="lost-overlay">
+      <div class="lost-note" id="lost-note"></div>
+      <div class="lost-reveal" id="lost-reveal"></div>
+    </div>
+
+    <div class="led-terminal" id="led-terminal">
+      <button type="button" class="led-term-close" id="led-term-close">X</button>
+      <div class="led-term-output" id="led-term-output"></div>
+      <div class="led-term-scatter" id="led-term-scatter"></div>
+      <div class="led-term-inputrow">
+        <span class="led-term-prompt">&gt;</span>
+        <input type="text" id="led-term-input" autocomplete="off" spellcheck="false" maxlength="80" />
+      </div>
+    </div>
   </div>
   <div class="plate">MARIGOLD DYNAMICS &middot; MODEL 9.8</div>
-  <div class="led"></div>
+  <div class="led" id="power-led"></div>
 </div>
 
 <script src="script.js"></script>

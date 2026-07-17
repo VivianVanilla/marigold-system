@@ -530,6 +530,7 @@
             else if (said.includes("pain")) reply = "AGONY AGONy SHE WANTS AGONY AND THE FROG ISN'T SAFE EITHER.";
             else if (said.includes("avo")) reply = "WHAT A KIND MAN.";
             else if (said.includes("ineed")) reply = "WELL HE IS OLD.";
+            else if (said.includes("cassius")) reply = "MUST AWAKEN ITS POWER TO PIERCE THE @#$@$%";
             else reply = "TYPING HURTS.";
             SND.reply();
             ta.value += "\n" + reply + "\n\n> ";
@@ -680,9 +681,59 @@
   /* ---- SEE: (M. MORGRAVE only) ---- */
   const ctxmenu = document.getElementById("ctxmenu");
   const ctxSee = document.getElementById("ctx-see");
+  const ctxLost = document.getElementById("ctx-lost");
   const seeOverlay = document.getElementById("see-overlay");
   const seeArt = document.getElementById("see-art");
   const screenDesktop = document.getElementById("screen-desktop");
+  const lostOverlay = document.getElementById("lost-overlay");
+  const lostNote = document.getElementById("lost-note");
+  const lostReveal = document.getElementById("lost-reveal");
+
+const LOST_NOTE = "He is coming. HE was given time to plan. He plans to open the gates. Ending the flood. And unleashing the Abyss. DO NOT LET GO OF THE KNIFE THAT CAN PIERCE THE SKIES. IF THE KNIFE CUTS THROUHG THE PIG WHO STAYED PAST ITS TIME OF REST. THEN THE WOLVES WILL GET IN AND EAT THE BARN. THEN THE SKY WILL FALL AND THE SUN WILL DIE. YOU CAN'T LET THE KNIFE GO YOU CAN'T LET THE KNIFE GO. YOU MUST KEEP THE BARN DOORS CLOSED UNTIL THE FARMERS RETURN WITH THE MUSKETS TO HUNT THE WOLVES. ";
+
+  function renderSeeArt(){
+    seeArt.innerHTML = "";
+    const marker = "I AM HERE";
+    const idx = SEE_ART.indexOf(marker);
+    if (idx === -1){ seeArt.textContent = SEE_ART; return; }
+    seeArt.appendChild(document.createTextNode(SEE_ART.slice(0, idx)));
+    const hotspot = document.createElement("span");
+    hotspot.className = "see-hotspot";
+    hotspot.textContent = marker;
+    hotspot.addEventListener("click", (e)=>{
+      e.stopPropagation();
+      openLost();
+    });
+    seeArt.appendChild(hotspot);
+    seeArt.appendChild(document.createTextNode(SEE_ART.slice(idx + marker.length)));
+  }
+
+  function openLost(){
+    clearTimeout(cutTimer);
+    stopDrone();
+    seeOverlay.classList.remove("show", "black");
+    lostNote.textContent = LOST_NOTE;
+    lostReveal.classList.remove("show");
+    lostOverlay.classList.add("show");
+    SND.possess();
+  }
+
+  function closeLost(){
+    lostOverlay.classList.remove("show");
+    lostReveal.classList.remove("show");
+    duckAmbient(0.0245, 2);
+  }
+
+  lostOverlay.addEventListener("click", (e)=>{
+    if (e.target === lostOverlay) closeLost();
+  });
+
+  ctxLost.addEventListener("click", ()=>{
+    SND.click();
+    ctxmenu.classList.remove("show");
+    lostReveal.textContent = "i t l o o k s l i k e s o m e o n e i s l o s t\n\nI w i l l t u r n y o u i n t o g r e at s ub je c t s";
+    lostReveal.classList.add("show");
+  });
 
   const SEE_ART = ` ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⣀⣀⣀⣀⣀⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣀⣤⡴⠶⠖⠛⠛⠓⠛⠨⠅⡈⠉⠫⢍⠙⠲⠦⣄⣄⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
@@ -712,9 +763,9 @@
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠃⠰⠀⠈⡇⢸⣿⠀⠀⣦⣿⢦⠀⠀⡄⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠎⠀⠀⣾⠉⠉⡿⠀⠀⣸⠀⢀⢃⡞⣿⠀⠀⣹⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡞⠀⢸⠀⠀⠁⣞⡇⠀⠰⢸⣿⠈⣧⠀⠰⠘⣷⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⡟⠀⢠⡏⠀⢠⢣⠀⠈⡾⢰⡇⠀⠀⠏⠀⡀⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠰⠀⠀⡼⠀⢰⢠⡿⠀⢀⣿⣿⠉⠀⢹⡇⠱⠀⢹⣧⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠗⣄⡀⠀⠚⠓⠚⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡎⠅⢀⣿⠇⠀⠂⡀⠀⡜⠀⡼⠀⠀⠘⢀⡇⠃⢰⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠃⠀⠀⡇⢀⣮⣿⠁⠀⣸⠟⡇⢁⠀⢸⠸⣄⣇⠀⢻⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣸⠋⣁⣾⠃⡇⡘⢰⠃⡞⠀⣰⠁⠀⢠⠃⠚⢇⢀⠈⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠃⠀⠀⡇⢀⣮⣿⠁⠀⣸⠟⡇⢁⠀⢸⠸⣄⣇⠀⢻⣧⠀⠀⠀⠀⠀⠀ ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣸⠋⣁⣾⠃⡇⡘⢰⠃⡞⠀⣰⠁⠀⢠⠃⠚⢇⢀⠈⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⡌⠀⠀⠀⡇⣼⢻⠋⢀⡴⢃⠌⢃⠈⠆⠀⡄⢧⢸⢆⠈⢿⢷⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⢏⣠⠟⡀⣼⡟⢀⣯⡜⠀⣰⠃⠀⢀⠃⠘⢠⠸⢠⠀⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⢠⠀⠀⠀⢸⢁⠃⣢⣴⠟⢠⠊⠀⠘⡀⠈⢰⠃⢺⠸⡄⢂⠈⠑⢧⡀⠀⠀⠀⠀⠀⠀⢤⣐⣀⣦⣤⠖⠴⠶⠒⠚⠚⠉⠀⠀⠀⠀⠀⠀⠀⢀⣾⢿⣿⠏⠰⣷⠟⢀⣾⠏⢀⢌⠏⠀⢀⠎⢀⠃⢸⠀⣼⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⢠⠀⠀⠀⢸⢁⠃⣢⣴⠟⢠⠊⠀⠘⡀⠈⢰⠃⢺⠸⡄⢂⠈⠑⢧⡀⠀⠀ ⠀ ⠀⠀⠀⢤⣐⣀⣦⣤⠖⠴⠶⠒⠚⠚⠉⠀⠀⠀⠀⠀⠀⠀⢀⣾⢿⣿⠏⠰⣷⠟⢀⣾⠏⢀⢌⠏⠀⢀⠎⢀⠃⢸⠀⣼⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⡎⠀⠀⠀⢸⣽⠞⠉⢁⠔⠁⠀⢀⠎⢡⠀⣼⠃⡟⠐⡿⠈⠐⡀⠀⠪⡢⡀⠀⠀⠀⠀⠀⠐⢄⠀⠀⠀⠀⠀⢀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣴⡿⢛⠟⢹⢀⡿⠋⢀⡾⠁⠠⢂⠊⠀⢀⠎⠀⠎⠀⡎⠀⠃⠀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⢰⠁⠀⣠⠾⣯⡸⢀⠔⠁⠀⠀⢠⠂⠀⣾⡿⠃⣰⡇⢸⡇⢁⠀⡇⠀⠀⡇⠙⢶⣄⠀⠀⠀⠀⠀⠑⠒⠒⠒⠚⠁⠀⠀⠀⠀⠀⠀⠀⣠⡟⠋⠠⠊⠀⢀⠿⡀⢠⡞⠀⠀⢠⠂⠀⢀⠊⠀⡘⠀⢐⡇⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⣀⣠⡞⠁⠀⣿⡗⠂⠀⠀⠀⣤⠇⢤⣾⠋⠁⢠⢹⠀⢸⡇⠈⢆⡇⠀⠀⡃⠀⢸⠎⢹⢦⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⠞⠃⠀⡰⠁⢀⠔⢁⠼⣿⠎⠀⠀⡠⠁⠀⡠⠁⠀⡴⠁⢀⢺⠀⢀⠇⢠⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
@@ -746,10 +797,12 @@
 ⠀⠀⠀⠀⠀⠀⠁⠀⠀⡇⠁⣽⠋⠀⣼⠃⡔⣀⣄⡤⠒⠛⠉⠀⠀⠀⠀⠀⣸⣗⠃⡇⠀⠀⠀⠀⢀⡌⡴⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀`;
 
   document.addEventListener("contextmenu", (e)=>{
-    if (!currentOp || currentOp.id !== "MARI") return;
-    if (!screenDesktop.classList.contains("active")) return;
+    const inLost = lostOverlay.classList.contains("show");
+    if (!inLost && (!currentOp || currentOp.id !== "MARI" || !screenDesktop.classList.contains("active"))) return;
     e.preventDefault();
     SND.toggle();
+    ctxSee.style.display = inLost ? "none" : "";
+    ctxLost.style.display = inLost ? "" : "none";
     const bounds = document.getElementById("glass").getBoundingClientRect();
     ctxmenu.style.left = (e.clientX - bounds.left) + "px";
     ctxmenu.style.top = (e.clientY - bounds.top) + "px";
@@ -817,7 +870,7 @@
   ctxSee.addEventListener("click", ()=>{
     SND.click();
     ctxmenu.classList.remove("show");
-    seeArt.textContent = SEE_ART;
+    renderSeeArt();
     seeOverlay.classList.remove("black");
     seeOverlay.classList.add("show");
     duckAmbient(0.0056, 1.5);
@@ -842,5 +895,122 @@
     pwInput.value = "";
     pwMsg.textContent = "";
     switchScreen("screen-desktop", "screen-login");
+  });
+
+  /* ---- error banner (persisted across a reload) ---- */
+  const errorBanner = document.getElementById("error-banner");
+  if (sessionStorage.getItem("marigold_wrong_choice")){
+    sessionStorage.removeItem("marigold_wrong_choice");
+    errorBanner.classList.add("show");
+    errorBanner.addEventListener("click", ()=>errorBanner.classList.remove("show"));
+    setTimeout(()=>errorBanner.classList.remove("show"), 6000);
+  }
+
+  /* ---- hidden LED terminal ---- */
+  const powerLed = document.getElementById("power-led");
+  const ledTerminal = document.getElementById("led-terminal");
+  const ledOutput = document.getElementById("led-term-output");
+  const ledScatter = document.getElementById("led-term-scatter");
+  const ledInput = document.getElementById("led-term-input");
+  const ledClose = document.getElementById("led-term-close");
+
+  let ledState = "idle";
+
+  function ledPrint(text){
+    const div = document.createElement("div");
+    div.textContent = text;
+    ledOutput.appendChild(div);
+    ledOutput.scrollTop = ledOutput.scrollHeight;
+  }
+
+  function openLedTerminal(){
+    ledTerminal.classList.remove("deteriorating");
+    ledOutput.innerHTML = "";
+    ledScatter.innerHTML = "";
+    ledState = "idle";
+    ledInput.disabled = false;
+    ledPrint("SAY HELP TO CHOOSE YOUR FATE");
+    ledTerminal.classList.add("show");
+    ledInput.value = "";
+    ledInput.focus();
+  }
+
+  function closeLedTerminal(){
+    ledTerminal.classList.remove("show", "deteriorating");
+  }
+
+  powerLed.addEventListener("click", ()=>{
+    SND.toggle();
+    openLedTerminal();
+  });
+  ledClose.addEventListener("click", closeLedTerminal);
+  ledInput.addEventListener("input", ()=>SND.key());
+
+  function scatterWord(text){
+    const el = document.createElement("div");
+    el.className = "led-scatter-word";
+    el.textContent = text;
+    el.style.left = (4 + Math.random()*66) + "%";
+    el.style.top = (6 + Math.random()*80) + "%";
+    ledScatter.appendChild(el);
+    requestAnimationFrame(()=>el.classList.add("show"));
+  }
+
+  async function runCureYes(){
+    ledInput.disabled = true;
+    const lines = ["HOW WONDERFUL.", "", "IT WILL SPLIT YOU.", "", "PIECE BY PIECE", "", "YOU WILL BE HER NO LONGER.", "", "BUT BE EVERYWHERE."];
+    for (const line of lines){
+      ledPrint(line);
+      if (line) SND.reply();
+      await sleep(550);
+    }
+    await sleep(900);
+    ledTerminal.classList.add("deteriorating");
+    SND.possess();
+  const fragments = ["MUST.","KEEP","THE GATES","CLOSED","MUST KEEP","EVERYONE","SAFE","DONT WORRY","ILL KEEP YOU SAFE","WHERE EVER YOU ARE","I DONT CARE HOW MANY YEARS OF AGONY I MUST ENDURE","I WILL","KEEP","YOU","SAFE","SAFE", "I AM EVERYWHERE.", "I WILL FIX YOU> AS MANY TIMES AS IT TAKES."];
+    for (const frag of fragments){
+      scatterWord(frag);
+      SND.tick();
+      await sleep(700 + Math.random()*500);
+    }
+    ledPrint("> ");
+    ledInput.disabled = false;
+    ledInput.focus();
+  }
+
+  function runCureNo(){
+    ledPrint("...");
+    SND.deny();
+    sessionStorage.setItem("marigold_wrong_choice", "1");
+    setTimeout(()=>location.reload(), 900);
+  }
+
+  ledInput.addEventListener("keydown", (e)=>{
+    if (e.key !== "Enter") return;
+    const raw = ledInput.value.trim();
+    if (!raw) return;
+    const val = raw.toLowerCase();
+    ledInput.value = "";
+    ledPrint("> " + raw);
+
+    if (ledState === "idle"){
+      if (val === "help"){
+        ledState = "asked";
+        ledPrint("ARE YOU READY TO BE CURED OF YOUR CURSE?");
+        ledPrint("[ YES / NO ]");
+      } else {
+        ledPrint("COMMAND NOT RECOGNIZED. TYPE HELP.");
+      }
+    } else if (ledState === "asked"){
+      if (val === "yes"){
+        ledState = "done";
+        runCureYes();
+      } else if (val === "no"){
+        ledState = "done";
+        runCureNo();
+      } else {
+        ledPrint("PLEASE ANSWER YES OR NO.");
+      }
+    }
   });
 })();

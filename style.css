@@ -54,6 +54,7 @@ body{
   background: var(--amber);
   box-shadow: 0 0 6px 2px rgba(255,180,0,.8);
   animation: pulse 3s ease-in-out infinite;
+  cursor:pointer;
 }
 @keyframes pulse{ 0%,100%{opacity:.55;} 50%{opacity:1;} }
 
@@ -312,6 +313,91 @@ textarea.editor.possessed{ color: var(--marigold); border-color: var(--marigold-
 .see-overlay.black{ background:#000; }
 .see-overlay.black .see-art{ opacity:0; transition: opacity .05s ease; }
 
+.see-hotspot{ cursor:pointer; }
+.see-hotspot:hover{ color:#fff; text-shadow: 0 0 10px #fff, 0 0 18px rgba(255,255,255,.6); }
+
+/* ---- black-and-white lost section ---- */
+.lost-overlay{
+  position:absolute; inset:0; z-index:600;
+  background:#000; filter: grayscale(1) contrast(1.1);
+  display:none; align-items:center; justify-content:center;
+  cursor:context-menu; overflow:hidden; padding:6vh 6vw;
+}
+.lost-overlay.show{ display:flex; }
+.lost-note{
+  max-width:480px; color:#e6e6e6; background:#0c0c0c;
+  border:3px double #666; padding:22px 26px;
+  font-size: var(--fs-sm); line-height:1.7; white-space:pre-wrap;
+  box-shadow: 0 0 40px rgba(255,255,255,.06);
+}
+.lost-reveal{
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  color:#fff; background:#000; border:1px solid #888;
+  padding:16px 20px; font-size: var(--fs-sm); line-height:2;
+  white-space:pre-wrap; text-align:center;
+  display:none; z-index:10;
+}
+.lost-reveal.show{ display:block; }
+
+/* ---- hidden LED terminal ---- */
+.led-terminal{
+  position:absolute; inset:6% 8%; z-index:700;
+  background: var(--void); border: 3px double var(--amber-dim);
+  display:none; flex-direction:column; padding:16px;
+  box-shadow: 0 0 60px rgba(0,0,0,.7);
+}
+.led-terminal.show{ display:flex; }
+.led-term-close{
+  position:absolute; right:10px; top:10px;
+  background: var(--void); color: var(--amber); border:1px solid var(--amber-dim);
+  width:22px; height:22px; cursor:pointer; font-family:inherit; font-size:11px; line-height:1;
+}
+.led-term-output{
+  flex:1; overflow:auto; color: var(--amber); font-size: var(--fs-sm); line-height:1.7;
+  white-space:pre-wrap; padding-right:8px;
+}
+.led-term-scatter{ position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+.led-scatter-word{
+  position:absolute; color: var(--marigold); font-size: var(--fs-md); font-weight:700;
+  letter-spacing:.06em; opacity:0; transition: opacity 1.4s ease; text-shadow: 0 0 8px rgba(255,106,31,.7);
+  max-width:60%;
+}
+.led-scatter-word.show{ opacity:1; }
+.led-term-inputrow{ display:flex; align-items:center; gap:8px; margin-top:10px; flex:none; }
+.led-term-prompt{ color: var(--amber-bright); }
+#led-term-input{
+  flex:1; background: var(--void); border:1px solid var(--amber-faint); color: var(--amber-bright);
+  font-family:inherit; font-size: var(--fs-sm); padding:6px 8px;
+}
+#led-term-input:focus-visible{ outline:1px solid var(--amber-dim); }
+
+.led-terminal.deteriorating .led-term-output{ animation: glitchflicker 2.4s infinite; }
+.led-terminal.deteriorating{ animation: glitchshake 4s infinite; }
+@keyframes glitchflicker{
+  0%,100%{ opacity:1; text-shadow: 1px 0 rgba(255,0,60,.5), -1px 0 rgba(0,255,255,.5); }
+  92%{ opacity:1; text-shadow: 1px 0 rgba(255,0,60,.5), -1px 0 rgba(0,255,255,.5); }
+  93%{ opacity:.6; text-shadow: 3px 0 rgba(255,0,60,.7), -3px 0 rgba(0,255,255,.7); }
+  95%{ opacity:1; text-shadow: -2px 0 rgba(255,0,60,.6), 2px 0 rgba(0,255,255,.6); }
+  97%{ opacity:.75; }
+}
+@keyframes glitchshake{
+  0%,96%,100%{ transform: translate(0,0); }
+  97%{ transform: translate(-2px,1px); }
+  98%{ transform: translate(2px,-1px); }
+  99%{ transform: translate(-1px,-1px); }
+}
+
+/* ---- page-level error banner ---- */
+.error-banner{
+  position:fixed; left:0; right:0; top:0; z-index:2000;
+  background: var(--marigold); color:#1a0a00; font-weight:700;
+  font-family: Consolas, "SFMono-Regular", "Courier New", ui-monospace, monospace;
+  text-align:center; padding:10px; letter-spacing:.06em; font-size: var(--fs-sm);
+  transform: translateY(-100%); transition: transform .3s ease;
+  cursor:pointer;
+}
+.error-banner.show{ transform: translateY(0); }
+
 @media (max-width: 640px){
   .monitor{ padding: 14px 14px 32px; border-radius: 20px 20px 32px 32px / 16px 16px 34px 34px; }
   .icon-btn{ width:72px; }
@@ -324,4 +410,6 @@ textarea.editor.possessed{ color: var(--marigold); border-color: var(--marigold-
   .cursor{ animation:none; }
   .power-flash{ animation:none; opacity:0; }
   .screen{ transition:none; }
+  .led-terminal.deteriorating,
+  .led-terminal.deteriorating .led-term-output{ animation:none; }
 }
